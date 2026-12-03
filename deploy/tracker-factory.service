@@ -1,0 +1,24 @@
+[Unit]
+Description=JZG043A standalone factory TCP echo
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=tracker
+Group=tracker
+WorkingDirectory=/opt/tracker
+Environment=PYTHONUNBUFFERED=1
+Environment=FACTORY_TCP_PORT=8687
+Environment=FACTORY_TCP_HOST=0.0.0.0
+EnvironmentFile=-/opt/tracker/.factory.env
+ExecStart=/usr/bin/python3 -m backend.app.factory_tcp_server
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
